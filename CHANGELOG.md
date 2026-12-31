@@ -17,6 +17,7 @@ Changes are organized into the following categories:
 
 - Oh My Posh theme for Ubuntu in `ubuntu-terminal/themes/dileepadev.omp.json`.
 - Versions of the tools in use, in the README.
+- A screenshot of the new prompt, in the README.
 
 ### Changed - v1.2.0
 
