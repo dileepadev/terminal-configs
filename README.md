@@ -12,6 +12,8 @@ Welcome to my personal terminal configuration repository! This collection contai
     - [Terminal Configs v1.1.0](#terminal-configs-v110)
       - [Ubuntu Terminal with Oh My Zsh Theme](#ubuntu-terminal-with-oh-my-zsh-theme)
       - [Ubuntu Terminal with Starship Theme](#ubuntu-terminal-with-starship-theme)
+    - [Terminal Configs v1.2.0](#terminal-configs-v120)
+      - [Ubuntu Terminal with Oh My Posh Theme](#ubuntu-terminal-with-oh-my-posh-theme)
   - [Features](#features)
   - [Prerequisites](#prerequisites)
   - [Versions](#versions)
@@ -39,6 +41,20 @@ Welcome to my personal terminal configuration repository! This collection contai
 #### Ubuntu Terminal with Starship Theme
 
 ![Ubuntu Terminal with Starship v1.0](https://dileepadev.github.io/images/terminal-configs/starship-theme-v1.0.png)
+
+### Terminal Configs v1.2.0
+
+#### Ubuntu Terminal with Oh My Posh Theme
+
+![Ubuntu terminal with the Oh My Posh prompt](ubuntu-terminal/screenshots/oh-my-posh-v1.2.0.png)
+
+The prompt changes with the folder you are in. The screenshot shows:
+
+- The user, the full path and the exit status.
+- How long a slow command took.
+- Node.js, Python and project versions, only in projects that use them.
+- The Git repository, branch, sync state, commit and uncommitted changes.
+- Syntax highlighting as you type, and `eza` file listings with icons.
 
 ## Features
 
