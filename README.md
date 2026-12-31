@@ -17,6 +17,7 @@ Welcome to my personal terminal configuration repository! This collection contai
   - [Versions](#versions)
     - [v1.0.0](#v100)
     - [v1.1.0](#v110)
+    - [v1.2.0](#v120)
   - [Installation](#installation)
   - [Font Details](#font-details)
   - [Repository Structure](#repository-structure)
@@ -41,7 +42,7 @@ Welcome to my personal terminal configuration repository! This collection contai
 
 ## Features
 
-- **Shell Configuration**: Optimized setups for PowerShell / Bash.
+- **Shell Configuration**: Optimized setups for PowerShell and Zsh.
 - **Prompt Customization**: Custom themes using [Oh My Posh](https://ohmyposh.dev/).
 - **Visuals**: Color schemes, font configurations, and layout settings.
 
@@ -55,7 +56,7 @@ Before using these configurations, ensure you have the following installed:
 - [Oh My Posh](https://ohmyposh.dev/).
 - [Zsh](https://www.zsh.org/) (for Ubuntu terminal).
 - [Oh My Zsh](https://ohmyz.sh/) (for Ubuntu terminal).
-- [Starship](https://starship.rs/) (for Ubuntu terminal).
+- [Starship](https://starship.rs/) (only for the earlier Ubuntu themes).
 
 ## Versions
 
@@ -81,6 +82,39 @@ Before using these configurations, ensure you have the following installed:
 | **Starship** | `1.24.2` | `starship --version` |
 | **Nerd Fonts** | `v3.4.0` | N/A |
 
+### v1.2.0
+
+Ubuntu only. The PowerShell and Windows PowerShell configurations have not changed since v1.0.0.
+
+| Component | Version | Command |
+| :--- | :--- | :--- |
+| **Ubuntu** | `26.10` | `lsb_release -a` |
+| **Ptyxis (terminal)** | `50.1` | `ptyxis --version` |
+| **Zsh** | `5.9` | `zsh --version` |
+| **Oh My Zsh** | `master (3655f00)` | `omz version` |
+| **Oh My Posh** | `32.0.0` | `oh-my-posh --version` |
+| **Git** | `2.55.0` | `git --version` |
+| **GitHub CLI** | `2.108.0` | `gh --version` |
+| **eza** | `0.23.5` | `eza --version` |
+| **fzf** | `0.74.1` | `fzf --version` |
+| **bat** | `0.26.1` | `batcat --version` |
+| **zoxide** | `0.10.0` | `zoxide --version` |
+| **fastfetch** | `2.66.0` | `fastfetch --version` |
+| **Nerd Fonts** | `v3.5.1` | N/A |
+
+Language tools the plugins work with:
+
+| Component | Version | Command |
+| :--- | :--- | :--- |
+| **nvm** | `0.41.0` | `nvm --version` |
+| **Node.js** | `26.13.1` | `node --version` |
+| **Go** | `1.27.4` | `go version` |
+| **Python** | `3.14.8` | `python3 --version` |
+| **uv** | `0.13.7` | `uv --version` |
+| **Ruff** | `0.17.4` | `ruff --version` |
+| **Flutter** | `3.50.0` | `flutter --version` |
+| **Docker** | `29.10.2` | `docker --version` |
+
 ## Installation
 
 1. **Clone the repository:**
@@ -101,11 +135,11 @@ Before using these configurations, ensure you have the following installed:
      - Copy the contents of `WindowsPowerShell/` to your Windows PowerShell profile directory (usually `Documents/WindowsPowerShell`).
      - Ensure the paths in `Microsoft.PowerShell_profile.ps1` point to the correct location of `dileepadev.omp.json`.
    - For Ubuntu Terminal:
-     - Follow the instructions in the [`ubuntu-terminal/README.md`](ubuntu-terminal/README.md) to set up Zsh, Oh My Zsh, Starship, and apply the configurations.
+     - Follow the instructions in the [`ubuntu-terminal/README.md`](ubuntu-terminal/README.md) to set up Zsh, Oh My Zsh, Oh My Posh, and apply the configurations.
 
 ## Font Details
 
-In this version, I use below fonts for its clean look and excellent readability. You can download it from the [Nerd Fonts website](https://www.nerdfonts.com/font-downloads).  
+I use the fonts below for its clean look and excellent readability. You can download it from the [Nerd Fonts website](https://www.nerdfonts.com/font-downloads).  
 
 - `Caskaydia Cove Nerd Font`
 - `'CaskaydiaCove Nerd Font Mono', monospace`
@@ -125,7 +159,7 @@ terminal-configs/
 │   ├── dileepadev.omp.json
 │   ├── dileepadev_icon.png
 │   └── Microsoft.PowerShell_profile.ps1
-├── ubuntu-terminal/    # Ubuntu terminal (bash/zsh) configuration
+├── ubuntu-terminal/    # Ubuntu terminal (Zsh) configuration
 │   ├── plugins/
 │   ├── themes/
 │   ├── .zshrc

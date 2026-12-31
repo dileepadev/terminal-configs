@@ -14,10 +14,12 @@ Changes are organized into the following categories:
 ### Added
 
 - Oh My Posh theme for Ubuntu in `ubuntu-terminal/themes/dileepadev.omp.json`.
+- Versions of the tools in use, in the README.
 
 ### Changed
 
 - Replaced `ubuntu-terminal/.zshrc` with the current setup: Oh My Posh instead of Starship, more plugins, completion and history settings, and a `sysup` system update command.
+- Rewrote the Ubuntu setup and plugin guides.
 
 ## [v1.1.1] - TBD
 
