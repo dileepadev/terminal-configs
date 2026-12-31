@@ -1,117 +1,324 @@
-# If you come from bash you might have to change your $PATH.
-# export PATH=$HOME/bin:$HOME/.local/bin:/usr/local/bin:$PATH
+# ============================================================
+# Oh My Zsh Configuration
+# ============================================================
 
-# Path to your Oh My Zsh installation.
+# Path to Oh My Zsh installation
 export ZSH="$HOME/.oh-my-zsh"
 
-# Set name of the theme to load --- if set to "random", it will
-# load a random theme each time Oh My Zsh is loaded, in which case,
-# to know which specific one was loaded, run: echo $RANDOM_THEME
-# See https://github.com/ohmyzsh/ohmyzsh/wiki/Themes
-# ZSH_THEME="robbyrussell"
-# Comment the below line to use the default theme or when using Starship
-# ZSH_THEME="dileepadev-1.0"
+# Keep PATH entries unique (zsh removes duplicates automatically)
+typeset -U path PATH
 
-# Set list of themes to pick from when loading at random
-# Setting this variable when ZSH_THEME=random will cause zsh to load
-# a theme from this variable instead of looking in $ZSH/themes/
-# If set to an empty array, this variable will have no effect.
-# ZSH_THEME_RANDOM_CANDIDATES=( "robbyrussell" "agnoster" )
+# Add local user binaries to PATH (appended so they can't shadow system binaries)
+export PATH="$PATH:$HOME/.local/bin"
 
-# Uncomment the following line to use case-sensitive completion.
-# CASE_SENSITIVE="true"
 
-# Uncomment the following line to use hyphen-insensitive completion.
-# Case-sensitive completion must be off. _ and - will be interchangeable.
-# HYPHEN_INSENSITIVE="true"
+# ============================================================
+# History Configuration
+# ============================================================
 
-# Uncomment one of the following lines to change the auto-update behavior
-# zstyle ':omz:update' mode disabled  # disable automatic updates
-# zstyle ':omz:update' mode auto      # update automatically without asking
-# zstyle ':omz:update' mode reminder  # just remind me to update when it's time
+# Increase shell history size
+HISTSIZE=100000
+SAVEHIST=100000
+HISTFILE=~/.zsh_history
 
-# Uncomment the following line to change how often to auto-update (in days).
-# zstyle ':omz:update' frequency 13
+# Ignore duplicate commands
+setopt HIST_IGNORE_DUPS
 
-# Uncomment the following line if pasting URLs and other text is messed up.
-# DISABLE_MAGIC_FUNCTIONS="true"
+# Don't save commands that start with a space (use for anything with secrets)
+setopt HIST_IGNORE_SPACE
 
-# Uncomment the following line to disable colors in ls.
-# DISABLE_LS_COLORS="true"
+# Share history between multiple shell sessions
+setopt SHARE_HISTORY
 
-# Uncomment the following line to disable auto-setting terminal title.
-# DISABLE_AUTO_TITLE="true"
+# Allow changing directories by typing the directory name
+setopt AUTO_CD
 
-# Uncomment the following line to enable command auto-correction.
-# ENABLE_CORRECTION="true"
 
-# Uncomment the following line to display red dots whilst waiting for completion.
-# You can also set it to another string to have that shown instead of the default red dots.
-# e.g. COMPLETION_WAITING_DOTS="%F{yellow}waiting...%f"
-# Caution: this setting can cause issues with multiline prompts in zsh < 5.7.1 (see #5765)
-# COMPLETION_WAITING_DOTS="true"
+# ============================================================
+# Completion Configuration
+# ============================================================
 
-# Uncomment the following line if you want to disable marking untracked files
-# under VCS as dirty. This makes repository status check for large repositories
-# much, much faster.
-# DISABLE_UNTRACKED_FILES_DIRTY="true"
+# Oh My Zsh initializes completion automatically.
+# The following options customize completion behavior.
 
-# Uncomment the following line if you want to change the command execution time
-# stamp shown in the history command output.
-# You can set one of the optional three formats:
-# "mm/dd/yyyy"|"dd.mm.yyyy"|"yyyy-mm-dd"
-# or set a custom format using the strftime function format specifications,
-# see 'man strftime' for details.
-# HIST_STAMPS="mm/dd/yyyy"
+# Show descriptions for completion suggestions
+zstyle ':completion:*' auto-description 'specify: %d'
 
-# Would you like to use another custom folder than $ZSH/custom?
-# ZSH_CUSTOM=/path/to/new-custom-folder
+# Completion methods:
+# - expand aliases
+# - complete normally
+# - correct spelling mistakes
+# - approximate matches
+zstyle ':completion:*' completer _expand _complete _correct _approximate
 
-# Which plugins would you like to load?
-# Standard plugins can be found in $ZSH/plugins/
-# Custom plugins may be added to $ZSH_CUSTOM/plugins/
-# Example format: plugins=(rails git textmate ruby lighthouse)
-# Add wisely, as too many plugins slow down shell startup.
-plugins=(git zsh-autosuggestions zsh-syntax-highlighting zsh-bat)
+# Completion display format
+zstyle ':completion:*' format 'Completing %d'
 
+# Group completion results
+zstyle ':completion:*' group-name ''
+
+# Use interactive selection menu
+zstyle ':completion:*' menu select=2
+
+# Show verbose completion information
+zstyle ':completion:*' verbose true
+
+# Smarter matching:
+# - ignore case
+# - match variations in separators like _, -, .
+zstyle ':completion:*' matcher-list \
+  '' \
+  'm:{a-z}={A-Z}' \
+  'm:{a-zA-Z}={A-Za-z}' \
+  'r:|[._-]=* r:|=* l:|=*'
+
+# Better process completion for kill command
+zstyle ':completion:*:*:kill:*:processes' list-colors '=(#b) #([0-9]#)*=0=01;31'
+zstyle ':completion:*:kill:*' command 'ps -u $USER -o pid,%cpu,tty,cputime,cmd'
+
+# Enable colored completion lists
+eval "$(dircolors -b)"
+zstyle ':completion:*:default' list-colors ${(s.:.)LS_COLORS}
+
+
+# ============================================================
+# Oh My Zsh Plugin Settings
+# (must be set BEFORE Oh My Zsh is sourced)
+# ============================================================
+
+# NVM: loaded at startup (not lazy) so node is on PATH for `#!/usr/bin/env node` scripts like codex
+export NVM_DIR="$HOME/.nvm"
+
+# eza: the plugin provides ls/ll/la/... aliases
+zstyle ':omz:plugins:eza' icons yes
+zstyle ':omz:plugins:eza' dirs-first yes
+
+# dotenv: ALWAYS ask before sourcing a .env file when entering a directory.
+# Never answer "Always" for repos you cloned or don't fully trust.
+ZSH_DOTENV_PROMPT=true
+
+
+# ============================================================
+# Oh My Zsh Plugins
+# ============================================================
+
+# Requires (install once):
+#   sudo apt install fzf eza command-not-found
+#
+# Third-party (cloned into $ZSH_CUSTOM/plugins):
+#   zsh-autosuggestions, zsh-syntax-highlighting, zsh-bat
+plugins=(
+    # Core / shell productivity
+    git
+    sudo                        # press Esc twice to prepend sudo
+    extract                     # x <archive> unpacks anything
+    command-not-found           # suggests the apt package for missing commands
+    history-substring-search    # type part of a command, use Up/Down
+    fzf                         # fuzzy Ctrl+R history, Ctrl+T files
+    eza                         # ls/ll/la aliases via eza
+
+    # Languages and tooling
+    nvm                         # Node version manager
+    golang
+    flutter
+    python
+    pip
+    uv
+    uv-env                      # auto-activate .venv in uv projects
+    ruff
+    docker
+    gh
+
+    # Project environment (prompts before loading .env files)
+    dotenv
+
+    # Third-party
+    zsh-autosuggestions
+    zsh-bat
+    zsh-syntax-highlighting     # keep last
+)
+
+# Load Oh My Zsh
 source $ZSH/oh-my-zsh.sh
 
-# User configuration
 
-# export MANPATH="/usr/local/man:$MANPATH"
+# ============================================================
+# Oh My Posh Prompt
+# ============================================================
 
-# You may need to manually set your language environment
-# export LANG=en_US.UTF-8
+# Load custom Oh My Posh theme if installed
+if command -v oh-my-posh >/dev/null 2>&1; then
+    eval "$(oh-my-posh init zsh --config ~/.poshthemes/dileepadev.omp.json)"
+fi
 
-# Preferred editor for local and remote sessions
-# if [[ -n $SSH_CONNECTION ]]; then
-#   export EDITOR='vim'
-# else
-#   export EDITOR='nvim'
-# fi
 
-# Compilation flags
-# export ARCHFLAGS="-arch $(uname -m)"
+# ============================================================
+# Prompt Spacing
+# ============================================================
 
-# Set personal aliases, overriding those provided by Oh My Zsh libs,
-# plugins, and themes. Aliases can be placed here, though Oh My Zsh
-# users are encouraged to define aliases within a top-level file in
-# the $ZSH_CUSTOM folder, with .zsh extension. Examples:
-# - $ZSH_CUSTOM/aliases.zsh
-# - $ZSH_CUSTOM/macos.zsh
-# For a full list of active aliases, run `alias`.
-#
-# Example aliases
-# alias zshconfig="mate ~/.zshrc"
-# alias ohmyzsh="mate ~/.oh-my-zsh"
+# Add a blank line only after the first prompt
+first_prompt=true
 
-# Starship
-# Comment the below line if you want to use the Oh My Zsh theme
-eval "$(starship init zsh)"
+add_prompt_spacing() {
+    if [[ "$first_prompt" == true ]]; then
+        first_prompt=false
+    else
+        print ""
+    fi
+}
 
-. "$HOME/.local/bin/env"
+precmd_functions+=(add_prompt_spacing)
 
-# NVM
-export NVM_DIR="$HOME/.nvm"
-[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"      # load nvm
-[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # load nvm bash completion
+
+# ============================================================
+# Directory Navigation
+# ============================================================
+
+# Initialize zoxide (smart cd replacement) if installed
+if command -v zoxide >/dev/null 2>&1; then
+    eval "$(zoxide init zsh)"
+fi
+
+
+# ============================================================
+# Local Environment
+# ============================================================
+
+# Load local environment variables if available
+[ -f "$HOME/.local/bin/env" ] && . "$HOME/.local/bin/env"
+
+
+# ============================================================
+# Go Environment
+# ============================================================
+
+# Add Go binaries to PATH
+export PATH="$PATH:/usr/local/go/bin:$HOME/go/bin"
+
+
+# ============================================================
+# Kiro Shell Integration
+# ============================================================
+
+# Enable Kiro terminal integration when running inside Kiro
+if [[ "$TERM_PROGRAM" == "kiro" ]] && command -v kiro >/dev/null 2>&1; then
+    . "$(kiro --locate-shell-integration-path zsh)"
+fi
+
+
+# ============================================================
+# Aliases
+# ============================================================
+
+# Use bat as a modern cat replacement
+if command -v bat >/dev/null 2>&1; then
+    alias cat="bat"
+elif command -v batcat >/dev/null 2>&1; then
+    alias cat="batcat"
+fi
+
+# Convenience aliases
+alias cls="clear"
+alias update="sysup"            # full system update (see System Update below)
+alias fetch="fastfetch"
+
+
+# ============================================================
+# System Update
+# ============================================================
+
+# Full system update: APT, Snap, Flatpak, firmware check
+# Usage: sysup  (or: update)
+
+# Helper: run one step with an icon, report success or failure
+_sysup_run() {
+    local icon=$1 label=$2; shift 2
+    print -P "\n%F{cyan}%B${icon} ${label}%b%f"
+    "$@" && { print -P "%F{green}✔ Done%f"; return 0 }
+    print -P "%F{red}❌ ${label} failed%f"
+    return 1
+}
+
+sysup() {
+    local -a failed=()
+
+    print -P "%F{magenta}%B🖥  Starting full system update…%b%f"
+
+    # Ask for the sudo password once, up front
+    sudo -v || return 1
+
+    # APT
+    if _sysup_run "🔄" "Refreshing APT package lists" sudo apt update; then
+        _sysup_run "🚀" "Upgrading APT packages" sudo apt full-upgrade -y || failed+=("apt full-upgrade")
+    else
+        failed+=("apt update")
+    fi
+    _sysup_run "🧹" "Removing unused APT packages" sudo apt autoremove --purge -y || failed+=("apt autoremove")
+    _sysup_run "🧽" "Cleaning APT cache" sudo apt autoclean || failed+=("apt autoclean")
+
+    # Snap (only if installed)
+    if (( $+commands[snap] )); then
+        _sysup_run "📦" "Refreshing Snap packages" sudo snap refresh || failed+=("snap refresh")
+    fi
+
+    # Flatpak (only if installed)
+    if (( $+commands[flatpak] )); then
+        _sysup_run "🧩" "Updating Flatpak apps" flatpak update -y --noninteractive || failed+=("flatpak update")
+        _sysup_run "🧺" "Removing unused Flatpak runtimes" flatpak uninstall --unused -y --noninteractive || failed+=("flatpak cleanup")
+    fi
+
+    # Firmware (check only; apply manually with: fwupdmgr update)
+    if (( $+commands[fwupdmgr] )); then
+        print -P "\n%F{cyan}%B💾 Checking firmware updates%b%f"
+        fwupdmgr refresh >/dev/null 2>&1
+        fwupdmgr get-updates 2>/dev/null
+        (( $? == 2 )) && print -P "%F{green}✔ No firmware updates available%f"
+    fi
+
+    # Reboot needed?
+    if [[ -f /var/run/reboot-required ]]; then
+        print -P "\n%F{yellow}%B🔁 Reboot required%b%f"
+        [[ -f /var/run/reboot-required.pkgs ]] && sort -u /var/run/reboot-required.pkgs | sed 's/^/   • /'
+    fi
+
+    # Summary
+    if (( ${#failed} )); then
+        print -P "\n%F{red}%B❌ Finished with errors in: ${(j:, :)failed}%b%f"
+        return 1
+    fi
+    print -P "\n%F{green}%B✅ All updates completed successfully%b%f"
+}
+
+
+# ============================================================
+# Extra Tool Paths
+# ============================================================
+
+# LM Studio CLI (lms)
+export PATH="$PATH:$HOME/.lmstudio/bin"
+
+# Flutter: add whichever install directories exist (appended, not prepended).
+# If both exist the first one wins, so delete the stale one.
+for flutter_dir in \
+    "$HOME/Applications/flutter/bin" \
+    "$HOME/Applications/flutter_linux_3.47.6-stable/flutter/bin"; do
+    [[ -d "$flutter_dir" ]] && PATH="$PATH:$flutter_dir"
+done
+unset flutter_dir
+export PATH
+
+
+# ============================================================
+# PATH Order (keep last)
+# ============================================================
+
+# Move ~/.local/bin to the end so system commands always win over it
+path=(${path:#$HOME/.local/bin} $HOME/.local/bin)
+
+
+# ============================================================
+# Android SDK paths
+# ============================================================
+
+export ANDROID_HOME="$HOME/Android/Sdk"
+export PATH="$ANDROID_HOME/platform-tools:$PATH"   # for adb
