@@ -11,6 +11,8 @@ Changes are organized into the following categories:
 
 ## [Unreleased]
 
+- Changes for the next release are available in development branches.
+
 ## [v1.2.0] - 2026-12-31
 
 ### Added - v1.2.0
@@ -50,7 +52,7 @@ Changes are organized into the following categories:
 <!-- v1.0.0 -->
 <!-- v0.0.1 -->
 
-[Unreleased]: https://github.com/dileepadev/terminal-configs/compare/v1.2.0...HEAD
+[Unreleased]: https://github.com/dileepadev/terminal-configs/branches
 [v1.0.0]: https://github.com/dileepadev/terminal-configs/releases/tag/v1.0.0
 [v1.1.0]: https://github.com/dileepadev/terminal-configs/releases/tag/v1.1.0
 [v1.2.0]: https://github.com/dileepadev/terminal-configs/releases/tag/v1.2.0
