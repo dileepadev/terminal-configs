@@ -1,0 +1,236 @@
+{
+  "$schema": "https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json",
+  "console_title_template": "{{if .Root}}(Admin){{end}} {{.PWD}}",
+  "blocks": [
+    {
+      "type": "prompt",
+      "alignment": "left",
+      "segments": [
+        {
+          "properties": {
+            "cache_duration": "none"
+          },
+          "template": "<#6C7086>\u256d\u2500 </>(\uf31b dileepadev)",
+          "foreground": "#A6ADC8",
+          "type": "session",
+          "style": "plain"
+        },
+        {
+          "foreground": "#15AEFA",
+          "properties": {
+            "folder_separator_icon": "",
+            "style": "full"
+          },
+          "style": "plain",
+          "template": " (\uf07b {{ .Path }})",
+          "type": "path"
+        }
+      ]
+    },
+    {
+      "type": "prompt",
+      "alignment": "left",
+      "segments": [
+        {
+          "type": "executiontime",
+          "style": "plain",
+          "foreground": "#FA5FAC",
+          "properties": {
+            "cache_duration": "none",
+            "style": "austin"
+          },
+          "template": " (\udb84\udfab {{ .FormattedMs }})"
+        },
+        {
+          "properties": {
+            "always_enabled": true,
+            "cache_duration": "none"
+          },
+          "template": " {{ if gt .Code 0 }}(\udb80\udd59 FAILED: {{ .Code }}){{ else }}(\u2714 OK){{ end }}",
+          "foreground": "#00FFFF",
+          "type": "status",
+          "style": "plain",
+          "foreground_templates": [
+            "{{ if gt .Code 0 }}#FF5555{{ end }}",
+            "{{ if eq .Code 0 }}#50FA7B{{ end }}"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "prompt",
+      "alignment": "left",
+      "segments": [
+        {
+          "properties": {
+            "cache_duration": "none"
+          },
+          "template": "\n<#6C7086>\u251c\u2500</> (\ue753 {{ .Full }})",
+          "foreground": "#1976D2",
+          "type": "angular",
+          "style": "plain",
+          "alias": "ToolAngular"
+        },
+        {
+          "properties": {
+            "cache_duration": "none"
+          },
+          "template": "{{ if not .Segments.ToolAngular }}\n<#6C7086>\u251c\u2500</>{{ end }} (\uebd8 {{ .EnvironmentName }})",
+          "foreground": "#9EC3F0",
+          "type": "az",
+          "style": "plain",
+          "alias": "ToolAz"
+        },
+        {
+          "properties": {
+            "cache_duration": "none"
+          },
+          "template": "{{ if not (or .Segments.ToolAngular .Segments.ToolAz) }}\n<#6C7086>\u251c\u2500</>{{ end }} (\uf308 {{ .Context }})",
+          "foreground": "#0B59E7",
+          "type": "docker",
+          "style": "plain",
+          "alias": "ToolDocker"
+        },
+        {
+          "properties": {
+            "cache_duration": "none"
+          },
+          "template": "{{ if not (or .Segments.ToolAngular .Segments.ToolAz .Segments.ToolDocker) }}\n<#6C7086>\u251c\u2500</>{{ end }} (\uf838 {{ .Version }})",
+          "foreground": "#5C2D91",
+          "type": "dotnet",
+          "style": "plain",
+          "alias": "ToolDotnet"
+        },
+        {
+          "properties": {
+            "cache_duration": "none"
+          },
+          "template": "{{ if not (or .Segments.ToolAngular .Segments.ToolAz .Segments.ToolDocker .Segments.ToolDotnet) }}\n<#6C7086>\u251c\u2500</>{{ end }} (\ue718 {{ .Full }})",
+          "foreground": "#6CA35E",
+          "type": "node",
+          "style": "plain",
+          "alias": "ToolNode"
+        },
+        {
+          "properties": {
+            "cache_duration": "none"
+          },
+          "template": "{{ if not (or .Segments.ToolAngular .Segments.ToolAz .Segments.ToolDocker .Segments.ToolDotnet .Segments.ToolNode) }}\n<#6C7086>\u251c\u2500</>{{ end }} (\ue7ba {{ .Full }})",
+          "foreground": "#81A1C1",
+          "type": "react",
+          "style": "plain",
+          "alias": "ToolReact"
+        },
+        {
+          "properties": {
+            "cache_duration": "none",
+            "fetch_virtual_env": true,
+            "display_mode": "environment"
+          },
+          "template": "{{ if not (or .Segments.ToolAngular .Segments.ToolAz .Segments.ToolDocker .Segments.ToolDotnet .Segments.ToolNode .Segments.ToolReact) }}\n<#6C7086>\u251c\u2500</>{{ end }} (\ue235 {{ if .Error }}{{ .Error }}{{ else }}{{ if .Venv }}{{ .Venv }} {{ end }}{{ .Full }}{{ end }})",
+          "foreground": "#6CA7FF",
+          "type": "python",
+          "style": "plain",
+          "alias": "ToolPython"
+        },
+        {
+          "properties": {
+            "cache_duration": "none"
+          },
+          "template": "{{ if not (or .Segments.ToolAngular .Segments.ToolAz .Segments.ToolDocker .Segments.ToolDotnet .Segments.ToolNode .Segments.ToolReact .Segments.ToolPython) }}\n<#6C7086>\u251c\u2500</>{{ end }} (\ue626 {{ .Full }})",
+          "foreground": "#00ADD8",
+          "type": "go",
+          "style": "plain",
+          "alias": "ToolGo"
+        },
+        {
+          "properties": {
+            "cache_duration": "none"
+          },
+          "template": "{{ if not (or .Segments.ToolAngular .Segments.ToolAz .Segments.ToolDocker .Segments.ToolDotnet .Segments.ToolNode .Segments.ToolReact .Segments.ToolPython .Segments.ToolGo) }}\n<#6C7086>\u251c\u2500</>{{ end }} (\ue28e {{ .Full }})",
+          "foreground": "#47C5FB",
+          "type": "flutter",
+          "style": "plain",
+          "alias": "ToolFlutter"
+        },
+        {
+          "type": "project",
+          "style": "plain",
+          "foreground": "#c78f58",
+          "properties": {
+            "cache_duration": "none"
+          },
+          "template": "{{ if or .Error .Version }}{{ if not (or .Segments.ToolAngular .Segments.ToolAz .Segments.ToolDocker .Segments.ToolDotnet .Segments.ToolNode .Segments.ToolReact .Segments.ToolPython .Segments.ToolGo .Segments.ToolFlutter) }}\n<#6C7086>\u251c\u2500</>{{ end }} (\uf487 {{ if .Error }}{{ .Error }}{{ else }}v{{ .Version }}{{ end }}){{ end }}",
+          "alias": "ToolProject"
+        },
+        {
+          "type": "git",
+          "style": "plain",
+          "foreground": "#F97316",
+          "properties": {
+            "cache_duration": "none",
+            "fetch_status": true,
+            "fetch_upstream_icon": true,
+            "fetch_push_status": false,
+            "fetch_user": false,
+            "fetch_worktree_count": true,
+            "fetch_bare_info": false,
+            "display_upstream_icon": true,
+            "branch_icon": "\ue0a0 ",
+            "branch_identical_icon": "\u2261",
+            "branch_ahead_icon": "\u2191",
+            "branch_behind_icon": "\u2193",
+            "github_icon": "\uf408",
+            "gitlab_icon": "\uf296",
+            "bitbucket_icon": "\uf171",
+            "azure_devops_icon": "\uebe8",
+            "codeberg_icon": "\uf330",
+            "git_icon": "\ue5fb",
+            "commit_icon": "\uf417",
+            "tag_icon": "\uf412",
+            "rebase_icon": "\ue728",
+            "merge_icon": "\ue727",
+            "cherry_pick_icon": "\ue29b",
+            "revert_icon": "\uf0e2",
+            "status_formats": {
+              "Added": "+%d",
+              "Modified": "~%d",
+              "Deleted": "-%d",
+              "Untracked": "?%d",
+              "Unmerged": "x%d"
+            }
+          },
+          "foreground_templates": [
+            "{{ if or (.Working.Changed) (.Staging.Changed) }}#FFB86C{{ end }}",
+            "{{ if gt .Ahead 0 }}#50FA7B{{ end }}",
+            "{{ if gt .Behind 0 }}#FF5555{{ end }}",
+            "{{ if gt .StashCount 0 }}#BD93F9{{ end }}"
+          ],
+          "template": "\n<#6C7086>\u251c\u2500 </>({{ if .UpstreamIcon }}{{ .UpstreamIcon }} ~/{{ end }}{{ if .RepoName }}\ue5fb {{ .RepoName }} | {{ end }}{{ .HEAD }}{{ if .BranchStatus }} {{ .BranchStatus }}{{ end }}{{ if .ShortHash }} | \uf417 {{ .ShortHash }}{{ end }}{{ if .Working.Changed }} | \uf044 {{ .Working.String }}{{ end }}{{ if .Staging.Changed }} | \uf046 {{ .Staging.String }}{{ end }}{{ if gt .StashCount 0 }} | \uf0c7 {{ .StashCount }}{{ end }}{{ if gt .WorktreeCount 0 }} | \ue5ff {{ .WorktreeCount }}{{ end }}{{ if .Detached }} | DETACHED{{ end }}{{ if .Merge }} | MERGE{{ end }}{{ if .Rebase }} | REBASE {{ .Rebase.Current }}/{{ .Rebase.Total }}{{ end }})"
+        }
+      ]
+    },
+    {
+      "type": "prompt",
+      "alignment": "left",
+      "segments": [
+        {
+          "properties": {
+            "always_enabled": true,
+            "cache_duration": "none"
+          },
+          "template": "<#6C7086>\u2570\u2500</>$ ",
+          "foreground": "#00FFFF",
+          "type": "status",
+          "style": "plain",
+          "foreground_templates": [
+            "{{ if gt .Code 0 }}#FF5555{{ end }}",
+            "{{ if eq .Code 0 }}#50FA7B{{ end }}"
+          ]
+        }
+      ],
+      "newline": true
+    }
+  ],
+  "version": 3
+}
